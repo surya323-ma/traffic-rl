@@ -1,0 +1,16 @@
+# Render Blueprint: New + > Blueprint > pick this repo.
+# Lite mode (free plan): dashboard, results, forecaster charts, live SUMO runs of the baselines.
+# For trained agents live, switch to the Docker service (see README, "Full deployment").
+services:
+  - type: web
+    name: adaptive-traffic-ai
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install --upgrade pip && pip install -r requirements-deploy.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: checksPass     # deploy only after the GitHub Actions CI passes
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
